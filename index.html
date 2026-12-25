@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enghelab Street virtual tour</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
+<main id="map"></main>
+<aside>
+<header><h1>Enghelab Street</h1><p lang="fa" dir="rtl">خیابان انقلاب</p></header>
+<div class="row"><button id="prev">Previous stop</button><button id="next">Next stop</button></div>
+<section id="detail"><p>Pick a marker, or press Next stop to walk the street from east to west.</p></section>
+<ol id="list"></ol>
+<a href="admin.html">Admin</a>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="common.js"></script>
+<script>
+let current=-1,stops=[];
+(async()=>{
+  const data=await loadData(), map=createMap(data);
+  stops=sorted(data);
+  const show=i=>{
+    if(!stops.length)return;
+    current=(i+stops.length)%stops.length; const s=stops[current];
+    map.flyTo({center:[s.lng,s.lat],zoom:16.5});
+    const d=document.getElementById('detail'); d.replaceChildren();
+    if(safeUrl(s.photo))d.append(el('img',{src:s.photo,alt:s.name}));
+    d.append(el('h2',{textContent:s.name}),el('p',{textContent:s.nameFa||'',dir:'auto'}),el('p',{textContent:s.desc||'',dir:'auto'}));
+    if(safeUrl(s.source))d.append(el('a',{href:s.source,target:'_blank',rel:'noopener',textContent:'Read the source'}));
+  };
+  renderMarkers(map,stops,show);
+  map.on('load',()=>renderOverlays(map,data.overlays));
+  stops.forEach((s,i)=>list.append(el('li',{},el('button',{textContent:s.name,onclick:()=>show(i)}))));
+  prev.onclick=()=>show(current<0?stops.length-1:current-1);
+  next.onclick=()=>show(current+1);
+})().catch(e=>detail.textContent='Could not load the tour: '+e.message);
+</script></body></html>
