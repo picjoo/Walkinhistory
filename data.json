@@ -1,11 +1,50 @@
 {
-  "center": [51.406, 35.701],
+  "center": [
+    51.406,
+    35.701
+  ],
   "zoom": 13.8,
   "landmarks": [
-    {"id":1,"name":"Enghelab Square","nameFa":"میدان انقلاب","desc":"The square at the western end of Enghelab Street.","lng":51.3912,"lat":35.7009,"photo":"","source":""},
-    {"id":2,"name":"University of Tehran main gate","nameFa":"سردر دانشگاه تهران","desc":"The well-known entrance gate, facing the street's bookshops.","lng":51.3953,"lat":35.7012,"photo":"","source":""},
-    {"id":3,"name":"City Theatre","nameFa":"تئاتر شهر","desc":"Round theatre building at the Valiasr crossroads.","lng":51.4065,"lat":35.7008,"photo":"","source":""},
-    {"id":4,"name":"Ferdowsi Square","nameFa":"میدان فردوسی","desc":"Square with a statue of the poet Ferdowsi.","lng":51.4195,"lat":35.7022,"photo":"","source":""}
+    {
+      "id": 1,
+      "name": "Enghelab Square",
+      "nameFa": "میدان انقلاب",
+      "desc": "The square at the western end of Enghelab Street.",
+      "lng": 51.3912,
+      "lat": 35.7009,
+      "photo": "",
+      "source": ""
+    },
+    {
+      "id": 2,
+      "name": "University of Tehran main gate",
+      "nameFa": "سردر دانشگاه تهران",
+      "desc": "The well-known entrance gate, facing the street's bookshops.",
+      "lng": 51.3953,
+      "lat": 35.7012,
+      "photo": "",
+      "source": ""
+    },
+    {
+      "id": 3,
+      "name": "City Theatre",
+      "nameFa": "تئاتر شهر",
+      "desc": "Round theatre building at the Valiasr crossroads.",
+      "lng": 51.4065,
+      "lat": 35.7008,
+      "photo": "",
+      "source": ""
+    },
+    {
+      "id": 4,
+      "name": "Ferdowsi Square",
+      "nameFa": "میدان فردوسی",
+      "desc": "Square with a statue of the poet Ferdowsi.",
+      "lng": 51.41915773473272,
+      "lat": 35.701606921525595,
+      "photo": "https://tehranica.info/wp-content/uploads/2023/04/IMG_8152-2-scaled.webp",
+      "source": "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C_%28%D8%AA%D9%87%D8%B1%D8%A7%D9%86%29"
+    }
   ],
   "overlays": []
 }
