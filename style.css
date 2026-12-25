@@ -10,6 +10,18 @@ input,textarea{display:block;width:100%;font:inherit;padding:6px;border:1px soli
 button{font:inherit;padding:6px 12px;border:1px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 img{max-width:100%;border-radius:4px}
-.pin{width:30px;height:30px;padding:0;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff}
-#list button{border:0;text-align:left;padding:4px 0}
-@media(max-width:700px){body{flex-direction:column}main{flex:none;height:55dvh}aside{width:100%;flex:1;border-left:0;border-top:4px solid var(--red)}}
+[hidden]{display:none!important}
+select{display:block;width:100%;font:inherit;padding:6px}
+.pin{display:grid;place-items:center;width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:3px solid #fff;box-shadow:0 2px 6px #0006}
+.pin b{transform:rotate(45deg);font-size:18px}
+.tour{display:block}.tour main{height:100dvh}
+.tour header{position:fixed;top:10px;left:10px;z-index:1000;background:var(--paper);padding:10px 14px;border-radius:8px;border-top:4px solid var(--red);max-width:280px}
+.tour header h1{font-size:1.2rem;margin-bottom:6px}
+#card{position:fixed;z-index:1100;width:240px;max-height:70dvh;overflow-y:auto;background:var(--paper);padding:12px;border-radius:10px;box-shadow:0 4px 20px #0005}
+#card h2,#card p{margin:4px 0}.close{float:right}
+.thumbs{display:flex;gap:6px;overflow-x:auto}.thumbs img{height:60px}
+.more{display:inline-block;background:var(--red);color:#fff;padding:6px 14px;border-radius:4px;text-decoration:none}
+.page{display:block;height:auto}article{max-width:680px;margin:auto;padding:20px}figure{margin:16px 0}.long{white-space:pre-wrap}
+.item{display:flex;gap:6px;margin:4px 0}.item button:first-child{flex:1;text-align:left}
+#history img{height:70px;display:block;margin-top:8px}
+@media(max-width:700px){body:not(.tour,.page){flex-direction:column}body:not(.tour,.page) main{flex:none;height:55dvh}aside{width:100%;flex:1;border-left:0}}

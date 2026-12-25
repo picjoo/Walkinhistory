@@ -1,33 +1,34 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enghelab Street virtual tour</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enghelab Street virtual tour</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head><body class="tour">
 <main id="map"></main>
-<aside>
-<header><h1>Enghelab Street</h1><p lang="fa" dir="rtl">خیابان انقلاب</p></header>
-<div class="row"><button id="prev">Previous stop</button><button id="next">Next stop</button></div>
-<section id="detail"><p>Pick a marker, or press Next stop to walk the street from east to west.</p></section>
-<ol id="list"></ol>
-<a href="admin.html">Admin</a>
-</aside>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="common.js"></script>
+<header><h1>Enghelab Street</h1><button id="locate">Show my location</button> <a href="admin.html">Admin</a><p id="status" role="status"></p></header>
+<div id="card" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="common.js"></script>
 <script>
-let current=-1,stops=[];
 (async()=>{
-  const data=await loadData(), map=createMap(data);
-  stops=sorted(data);
-  const show=i=>{
-    if(!stops.length)return;
-    current=(i+stops.length)%stops.length; const s=stops[current];
-    map.flyTo({center:[s.lng,s.lat],zoom:16.5});
-    const d=document.getElementById('detail'); d.replaceChildren();
-    if(safeUrl(s.photo))d.append(el('img',{src:s.photo,alt:s.name}));
-    d.append(el('h2',{textContent:s.name}),el('p',{textContent:s.nameFa||'',dir:'auto'}),el('p',{textContent:s.desc||'',dir:'auto'}));
-    if(safeUrl(s.source))d.append(el('a',{href:s.source,target:'_blank',rel:'noopener',textContent:'Read the source'}));
+  const data=await loadData(),map=createMap(data),card=$('card');
+  let open=null;
+  const place=()=>{
+    if(!open)return;
+    const p=map.latLngToContainerPoint([open.lat,open.lng]),W=innerWidth,H=innerHeight,cw=card.offsetWidth,ch=card.offsetHeight;
+    card.style.left=Math.max(8,p.x+26+cw<W?p.x+26:p.x-26-cw)+'px';
+    card.style.top=Math.max(8,Math.min(p.y-ch/2,H-ch-8))+'px';
   };
-  renderMarkers(map,stops,show);
-  map.on('load',()=>renderOverlays(map,data.overlays));
-  stops.forEach((s,i)=>list.append(el('li',{},el('button',{textContent:s.name,onclick:()=>show(i)}))));
-  prev.onclick=()=>show(current<0?stops.length-1:current-1);
-  next.onclick=()=>show(current+1);
-})().catch(e=>detail.textContent='Could not load the tour: '+e.message);
+  const close=()=>{open=null;card.hidden=true;};
+  const show=s=>{
+    open=s;card.hidden=false;
+    const more='place.html?id='+s.id, hist=(s.history||[]).filter(h=>safeUrl(h.url));
+    card.replaceChildren(el('button',{className:'close',textContent:'×',ariaLabel:'Close',onclick:close}),...intro(s),
+      el('h3',{textContent:'Historical photos'}),
+      hist.length?el('div',{className:'thumbs'},...hist.map(h=>el('a',{href:more},el('img',{src:h.url,alt:h.caption||s.name})))):el('p',{textContent:'No historical photos yet.'}),
+      el('h3',{textContent:'Details'}),el('a',{className:'more',href:more,textContent:'More info'}));
+    map.panTo(map.unproject(map.project([s.lat,s.lng]).add([130,0])));
+    place();
+  };
+  card.addEventListener('load',place,true);
+  map.on('move zoomend resize',place);map.on('click',close);
+  data.landmarks.forEach(s=>pin(s).on('click',()=>show(s)).addTo(map));
+  drawOverlays(map,data.overlays);
+  liveLocation(map,$('locate'),$('status'));
+})().catch(e=>$('status').textContent='Could not load the tour: '+e.message);
 </script></body></html>

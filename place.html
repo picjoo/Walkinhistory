@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landmark details</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head><body class="page">
+<article id="page"><a href="index.html">Back to the map</a></article>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="common.js"></script>
+<script>
+(async()=>{
+  const data=await loadData(),s=data.landmarks.find(x=>String(x.id)===new URLSearchParams(location.search).get('id'));
+  if(!s)return $('page').append(el('p',{textContent:'This landmark was not found.'}));
+  document.title=s.name;
+  $('page').append(...intro(s),el('p',{className:'long',dir:'auto',textContent:s.details||''}),el('h3',{textContent:'Historical photos'}),
+    ...(s.history||[]).filter(h=>safeUrl(h.url)).map(h=>el('figure',{},el('img',{src:h.url,alt:h.caption||s.name}),el('figcaption',{dir:'auto',textContent:h.caption||''}))));
+  if(safeUrl(s.source))$('page').append(el('a',{href:s.source,target:'_blank',rel:'noopener',textContent:'Source website'}));
+})().catch(e=>$('page').append(e.message));
+</script></body></html>

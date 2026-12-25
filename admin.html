@@ -1,24 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tour admin</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tour admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head><body class="">
 <main id="map"></main>
-<aside>
-<header><h1>Tour admin</h1></header>
-<p id="status" role="status">Click the map to add a landmark. Drag a marker to move it.</p>
+<aside><h1>Tour admin</h1><p id="status" role="status">Click the map to add a landmark. Drag an icon to move it.</p>
 <section id="form" hidden>
-<label>Name<input id="name"></label><label>Persian name<input id="nameFa" dir="rtl"></label>
-<label>Description<textarea id="desc" rows="3" dir="auto"></textarea></label>
-<label>Source URL<input id="source" type="url"></label>
-<label>Photo URL<input id="photo"></label><label>Or upload a photo<input id="photoFile" type="file" accept="image/*"></label>
-<button id="del">Delete landmark</button>
+<label>Name<input id="name"></label><label>Persian name<input id="nameFa" dir="rtl"></label><label>Category<select id="category"></select></label>
+<label>Short description<textarea id="desc" rows="3" dir="auto"></textarea></label>
+<label>Full details (More info page)<textarea id="details" rows="6" dir="auto"></textarea></label>
+<label>Source website<input id="source" type="url"></label>
+<label>Main photo URL<input id="photo"></label><label>Or upload<input id="photoFile" type="file" accept="image/*"></label>
+<h2>Historical photos</h2><div id="history"></div>
+<label>Upload<input id="histFile" type="file" accept="image/*" multiple></label><label>Or paste a URL<input id="histUrl"></label><button id="histAdd">Add URL</button>
 </section>
-<h2>Image overlays</h2>
-<label>Image URL<input id="ovUrl"></label><label>Or upload an image<input id="ovFile" type="file" accept="image/*"></label>
-<button id="ovAdd">Place overlay</button><div id="ovList"></div>
-<h2>Publish</h2>
-<label>Repository (owner/name)<input id="repo"></label><label>Branch<input id="branch" value="main"></label>
-<label>GitHub token<input id="token" type="password" autocomplete="off"></label>
-<div class="row"><button id="publish">Publish</button><button id="download">Download data.json</button></div>
-<a href="index.html">View the tour</a>
-</aside>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="common.js"></script><script src="admin.js"></script></body></html>
+<h2>Landmarks</h2><div id="places"></div>
+<h2>Image overlays</h2><label>Image URL<input id="ovUrl"></label><label>Or upload<input id="ovFile" type="file" accept="image/*"></label><button id="ovAdd">Place overlay</button><div id="ovList"></div>
+<h2>Publish</h2><label>Repository (owner/name)<input id="repo"></label><label>Branch<input id="branch" value="main"></label><label>GitHub token<input id="token" type="password" autocomplete="off"></label>
+<button id="publish">Publish</button> <button id="download">Download data.json</button> <p><a href="index.html">View the tour</a></p></aside>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="common.js"></script>
+<script src="admin.js"></script></body></html>

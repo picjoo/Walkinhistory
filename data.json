@@ -13,7 +13,8 @@
       "lng": 51.3912,
       "lat": 35.7009,
       "photo": "",
-      "source": ""
+      "source": "",
+      "category": "square"
     },
     {
       "id": 2,
@@ -23,7 +24,8 @@
       "lng": 51.3953,
       "lat": 35.7012,
       "photo": "",
-      "source": ""
+      "source": "",
+      "category": "university"
     },
     {
       "id": 3,
@@ -33,17 +35,19 @@
       "lng": 51.4065,
       "lat": 35.7008,
       "photo": "",
-      "source": ""
+      "source": "",
+      "category": "theatre"
     },
     {
       "id": 4,
       "name": "Ferdowsi Square",
       "nameFa": "میدان فردوسی",
       "desc": "Square with a statue of the poet Ferdowsi.",
-      "lng": 51.41915773473272,
-      "lat": 35.701606921525595,
-      "photo": "https://tehranica.info/wp-content/uploads/2023/04/IMG_8152-2-scaled.webp",
-      "source": "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C_%28%D8%AA%D9%87%D8%B1%D8%A7%D9%86%29"
+      "lng": 51.4195,
+      "lat": 35.7022,
+      "photo": "",
+      "source": "",
+      "category": "statue"
     }
   ],
   "overlays": []
